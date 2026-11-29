@@ -18,14 +18,7 @@ jobs:
     - name: Install dependencies
       run: |
         sudo apt-get update
-        sudo apt-get install -y build-essential ccache git libffi-dev libssl-dev python3-dev openjdk-17-jdk unzip zlib1g-dev wget
-        wget https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
-        mkdir -p /home/runner/android-sdk/cmdline-tools
-        unzip commandlinetools-linux-11076708_latest.zip -d /home/runner/android-sdk/cmdline-tools
-        mv /home/runner/android-sdk/cmdline-tools/cmdline-tools /home/runner/android-sdk/cmdline-tools/latest
-        export PATH=$PATH:/home/runner/android-sdk/cmdline-tools/latest/bin
-        echo "y" | sdkmanager --licenses
-        sdkmanager "build-tools;34.0.0" "platform-tools" "platforms;android-34" "ndk;25.2.9519653"
+        sudo apt-get install -y build-essential ccache git libffi-dev libssl-dev python3-dev openjdk-17-jdk unzip zlib1g-dev
         pip install --upgrade buildozer cython virtualenv
         
     - name: Build with Buildozer
