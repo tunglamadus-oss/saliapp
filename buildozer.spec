@@ -6,6 +6,8 @@ source.dir = .
 source.include_exts = py,png,jpg,kv,atlas
 version = 0.1
 requirements = python3,kivy,discord.py,PyNaCl,yt-dlp,ffmpeg
+android.accept_sdk_license = True
+android.build_tools_version = 34.0.0
 android.permissions = INTERNET
 
 [buildozer]
