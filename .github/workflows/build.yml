@@ -17,6 +17,8 @@ jobs:
       run: |
         sudo apt-get update
         sudo apt-get install -y build-essential ccache git libffi-dev libssl-dev python3-dev openjdk-17-jdk unzip zlib1g-dev
+        echo "y" | sdkmanager --licenses
+        sdkmanager "build-tools;37.0.0" "platform-tools" "platforms;android-34" "ndk;25.2.9519653"
         pip install --upgrade buildozer cython virtualenv
     - name: Build with Buildozer
       run: |
